@@ -46,8 +46,8 @@ nav ul a:hover{color:var(--blue)}
 nav .menu{display:flex;align-items:center;gap:8px}
 
 /* light/dark mode button: moon in light mode, sun in dark mode */
-.theme{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);cursor:pointer}
-.theme:hover{color:var(--blue);border-color:var(--blue)}
+.theme{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink);cursor:pointer}
+.theme:hover{color:var(--blue)}
 .theme svg{width:20px;height:20px}
 .theme .sun,:root[data-theme=dark] .theme .moon{display:none}
 :root[data-theme=dark] .theme .sun{display:block}
