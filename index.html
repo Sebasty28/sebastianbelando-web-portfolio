@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sebastian Belando | IT Student Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for an IT student looking for an internship. It shows a photo, short intro, skills, four team projects with tech stacks and links, education, certificates, leadership roles, and contact details. Clean white layout with dark green and olive accents, like a resume website.">
+<meta name="description" content="Sebastian Rafael M. Belando, BS Information Technology student at PUP Biñan. Full-stack web and mobile developer and project manager looking for an IT internship.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1a13);--soft:light-dark(#f4f5ec,#17251c);--ink:light-dark(#16201a,#eef1e6);--mute:light-dark(#5a6358,#a9b3a3);
+--blue:light-dark(#5c6b1f,#b9c76a);--line:light-dark(#e2e5d6,#2a3a2f);--band:#1f3a2a;--bandink:#ffffff;--olive:#a8b54a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:0}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:16px}
+h3{font-size:17px}
+p{margin:0 0 8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(32px,4vw,48px) 0}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;flex-wrap:wrap}
+nav .me{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:16px;color:var(--ink);text-decoration:none}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto}
+nav ul a{display:block;padding:8px 10px;color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:500;white-space:nowrap}
+nav ul a:hover{color:var(--blue)}
+
+/* hero */
+.hero{background:var(--band);color:var(--bandink);padding:clamp(32px,4vw,48px) 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(28px,3.6vw,40px);line-height:1.05;margin:6px 0 12px}
+.hero .role{font-size:14px;font-weight:600;color:var(--olive)}
+.hero p{font-size:15px;max-width:34em;opacity:.95}
+.show{width:100%;max-width:340px;justify-self:end}
+.frame{box-shadow:14px 14px 0 var(--olive)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:1;background:#fff}
+.slides::-webkit-scrollbar{display:none}
+.slides figure{flex:0 0 100%;margin:0;scroll-snap-align:start;position:relative}
+.slides img{width:100%;height:100%;object-fit:cover;display:block}
+.slides figcaption{position:absolute;left:0;right:0;bottom:0;padding:6px 10px;background:rgba(20,32,24,.78);color:#fff;font-size:12.5px}
+.dots{display:flex;justify-content:center;gap:4px;margin-top:22px}
+.dots button{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots button::after{content:"";width:10px;height:10px;background:transparent;border:2px solid #fff}
+.dots button[aria-current=true]::after{background:var(--olive);border-color:var(--olive)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-size:14px;border-radius:0;font-weight:600;text-decoration:none;border:2px solid #fff}
+.btn.main{background:var(--olive);border-color:var(--olive);color:#16201a}
+.btn.ghost{color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.facts{display:flex;flex-wrap:wrap;gap:18px 32px;margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.3)}
+.facts b{display:block;color:var(--olive);font-size:24px;line-height:1}
+.facts span{font-size:13px;opacity:.9}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.show{justify-self:start;max-width:340px;order:-1}}
+
+/* about + skills */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.about p{font-size:14.5px}
+.skills{display:grid;gap:12px}
+.skills h3{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{padding:3px 9px;border-radius:0;background:var(--soft);border:1px solid var(--line);font-size:13px}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+
+/* projects */
+.alt{background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:0;padding:18px 20px;display:flex;flex-direction:column}
+.card .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.card .when{color:var(--mute);font-size:13px;white-space:nowrap}
+.card .meta{color:var(--blue);font-weight:600;font-size:13px;margin:4px 0 10px}
+.card ul{margin:0 0 12px;padding-left:20px}
+.card li{margin-bottom:3px}
+.card .foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.card .foot a{font-weight:600}
+.tag{font-size:12px;padding:2px 8px;border-radius:0;background:var(--soft);border:1px solid var(--line)}
+
+/* lists */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(20px,3vw,40px)}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:9px 0;border-bottom:1px solid var(--line)}
+.list b{display:block}
+.list span{color:var(--mute);font-size:13px}
+
+/* contact */
+.contact{background:var(--band);color:var(--bandink)}
+.contact h2{margin-bottom:8px}
+.contact p{font-size:15px;max-width:36em}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:18px}
+.links a{display:block;padding:12px 16px;border-radius:0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none}
+.links a:hover{background:rgba(255,255,255,.18)}
+.links small{display:block;opacity:.85;font-size:12.5px}
+.links strong{font-size:14px;white-space:nowrap}
+@media(max-width:600px){.links strong{white-space:normal;overflow-wrap:anywhere}}
+footer{padding:16px 0;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="me" href="#top">Sebastian Belando</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#background">Background</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="role">BS Information Technology Student | Aspiring IT Intern</div>
+      <h1>Hi, I'm Sebastian Rafael M. Belando.</h1>
+      <p>I build full-stack web and mobile apps, set up deployments, and lead small dev teams. I am looking for an IT internship in software development, cloud, or IT operations.</p>
+      <div class="btns">
+        <a class="btn main" href="#projects">See my projects</a>
+        <a class="btn ghost" href="Sebastian_Belando_CV.pdf" target="_blank" rel="noopener">View my CV</a>
+        <a class="btn ghost" href="#contact">Contact me</a>
+      </div>
+      <div class="facts">
+        <div><b>4</b><span>team projects shipped</span></div>
+        <div><b>46th</b><span>ASEAN AI Hackathon</span></div>
+        <div><b>2023 to now</b><span>President's Lister</span></div>
+      </div>
+    </div>
+    <div class="show" aria-roledescription="carousel" aria-label="Photos">
+      <div class="frame"><div class="slides" id="slides" tabindex="0"></div></div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About me</h2>
+      <p>I am a 4th-year BS Information Technology student at the Polytechnic University of the Philippines, Biñan Campus. I am a consistent President's Lister.</p>
+      <p>I have built real apps for my campus and for an industry client. I often lead the team as project manager, and I also write code on the frontend and backend. I use Agile/Scrum to plan work, and I write clear technical documents.</p>
+      <p>I am based in Sta. Rosa City, Laguna.</p>
+    </div>
+    <div class="skills" id="skills"></div>
+  </div>
+</section>
+
+<section class="alt" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="grid" id="project-list"></div>
+  </div>
+</section>
+
+<section id="background">
+  <div class="wrap cols">
+    <div>
+      <h2>Education</h2>
+      <ul class="list">
+        <li><b>Bachelor of Science in Information Technology</b><span>Polytechnic University of the Philippines, Biñan Campus | 2023 to 2027 (expected)</span></li>
+        <li><b>President's Lister (Academic Honor Roll)</b><span>2023 to present</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Certificates</h2>
+      <ul class="list" id="cert-list"></ul>
+    </div>
+    <div>
+      <h2>Leadership</h2>
+      <ul class="list" id="lead-list"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>I am open to IT internship offers. Send me an email or a message on LinkedIn.</p>
+    <div class="links">
+      <a href="mailto:sebastianrafaelbelando@gmail.com"><small>Email</small><strong>sebastianrafaelbelando@gmail.com</strong></a>
+      <a href="https://www.linkedin.com/in/sebastian-rafael-belando-52553b31a/" target="_blank" rel="noopener"><small>LinkedIn</small><strong>sebastian-rafael-belando</strong></a>
+      <a href="https://github.com/Sebasty28" target="_blank" rel="noopener"><small>GitHub</small><strong>Sebasty28</strong></a>
+      <a href="tel:+639197007029"><small>Phone</small><strong>+63 919 700 7029</strong></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Sebastian Rafael M. Belando</div>
+</footer>
+
+<script>
+{
+  const skills = [
+    ["Languages", ["JavaScript", "PHP", "Dart", "Python", "SQL", "HTML", "CSS"]],
+    ["Frameworks", ["React Native", "Flutter", "Bootstrap 5"]],
+    ["Databases and cloud", ["MySQL", "PostgreSQL", "Firebase", "Supabase", "Railway", "Netlify"]],
+    ["Tools", ["Git", "GitHub", "Postman", "Figma", "Trello", "Jira", "Confluence"]],
+    ["Ways of working", ["Agile/Scrum", "AI-assisted development (Claude)", "Technical documentation", "Project management"]]
+  ];
+
+  const projects = [
+    {
+      name: "PAPEL",
+      sub: "Research repository and archiving system for PUP Biñan",
+      when: "Jan 2026 to Dec 2026",
+      role: "Full-stack developer and project manager | Team of 3",
+      stack: ["HTML", "CSS", "JavaScript", "PHP"],
+      points: [
+        "Led a team of 3 and built frontend and backend features for a cloud-based, AI-enhanced research repository.",
+        "Designed the submit and review flow for student research and linked it to the database.",
+        "Led testing and wrote the full technical documentation."
+      ],
+      link: ["pupbcpapel.com", "https://pupbcpapel.com"]
+    },
+    {
+      name: "VaxTrack",
+      sub: "Vaccine tracking app for 3MGS Pharma Inc.",
+      when: "Aug 2026 to Nov 2026",
+      role: "Project manager | Team of 6 | Industry client",
+      stack: ["React Native"],
+      points: [
+        "Managed a team of 6 to deliver a vaccine tracking app for a real client.",
+        "Set up and ran the development and production environments.",
+        "Set up version control and a clear release process for each update.",
+        "Watched system stability and fixed config and deployment issues."
+      ],
+      link: ["vaxtrack-prod.netlify.app", "https://vaxtrack-prod.netlify.app/login"]
+    },
+    {
+      name: "AlzAware AI",
+      sub: "ASEAN AI International Hackathon entry",
+      when: "2026",
+      role: "Project manager | Team of 3 | Placed 46th",
+      stack: ["HTML", "CSS", "JavaScript"],
+      points: [
+        "Planned sprints, gave out tasks, and tracked goals under tight hackathon deadlines.",
+        "Led the pitch and the technical work. The team placed 46th internationally."
+      ]
+    },
+    {
+      name: "Kenopy",
+      sub: "AI-powered note-taking mobile app",
+      when: "2026",
+      role: "Full-stack developer | Team of 3",
+      stack: ["Dart", "Flutter"],
+      points: [
+        "Built a Flutter app with a responsive UI, secure cloud storage, and smart search of saved notes."
+      ]
+    }
+  ];
+
+  const certs = [
+    ["Scrum Fundamentals Certified (SFC)", "SCRUMstudy | Aug 2026"],
+    ["Introduction to Flutter", "Simplilearn | Mar 2026"],
+    ["Postman API Fundamentals Student Expert", "Postman | Jun 2025"]
+  ];
+
+  const lead = [
+    ["Director of External Affairs", "PUPBC Ani ng Sining at Kultura | Oct 2026 to present"],
+    ["Director of Operations", "AWS Student Builder Group, PUP Biñan | Dec 2025 to Nov 2026"],
+    ["Media Specialist", "IBITS, PUP Biñan | Feb 2025 to present"],
+    ["Vice President for Internal Affairs", "PUP Philharmonic Rondalla | Nov 2024 to Sep 2025"]
+  ];
+
+  document.getElementById("skills").innerHTML = skills.map(([title, items]) =>
+    `<div><h3>${title}</h3><div class="chips">${items.map(s => `<span>${s}</span>`).join("")}</div></div>`
+  ).join("");
+
+  document.getElementById("project-list").innerHTML = projects.map(p => `
+    <article class="card">
+      <div class="top"><h3>${p.name}</h3><span class="when">${p.when}</span></div>
+      <div>${p.sub}</div>
+      <div class="meta">${p.role}</div>
+      <ul>${p.points.map(x => `<li>${x}</li>`).join("")}</ul>
+      <div class="foot">
+        <div class="chips">${p.stack.map(s => `<span class="tag">${s}</span>`).join("")}</div>
+        ${p.link ? `<a href="${p.link[1]}" target="_blank" rel="noopener">Visit ${p.link[0]}</a>` : ""}
+      </div>
+    </article>`).join("");
+
+  const list = arr => arr.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join("");
+  document.getElementById("cert-list").innerHTML = list(certs);
+  document.getElementById("lead-list").innerHTML = list(lead);
+
+  // Slideshow: to add a photo, put it in the slides folder and add a line here.
+  const slides = [
+    { src: "photo.png", alt: "Photo of Sebastian Belando", pos: "center" },
+    { src: "slides/papel-1.jpg", alt: "Sebastian presenting PAPEL", cap: "Presenting PAPEL at PUP Biñan", pos: "35% center" },
+    { src: "slides/papel-2.jpg", alt: "Sebastian presenting PAPEL", cap: "Presenting PAPEL at PUP Biñan", pos: "35% center" },
+    { src: "slides/campus.jpg", alt: "Sebastian on campus", pos: "center" }
+  ];
+  const track = document.getElementById("slides");
+  const dots = document.getElementById("dots");
+  track.innerHTML = slides.map((x, i) =>
+    `<figure aria-label="${i + 1} of ${slides.length}"><img src="${x.src}" alt="${x.alt}" style="object-position:${x.pos}">${x.cap ? `<figcaption>${x.cap}</figcaption>` : ""}</figure>`
+  ).join("");
+  dots.innerHTML = slides.map((x, i) => `<button type="button" aria-label="Show photo ${i + 1}"></button>`).join("");
+  const btns = [...dots.children];
+  let cur = 0;
+  const go = i => { cur = (i + slides.length) % slides.length; track.scrollTo({ left: cur * track.clientWidth, behavior: "smooth" }); };
+  const mark = () => btns.forEach((b, i) => b.setAttribute("aria-current", i === cur));
+  btns.forEach((b, i) => b.addEventListener("click", () => { go(i); stop(); }));
+  track.addEventListener("scroll", () => { cur = Math.round(track.scrollLeft / track.clientWidth); mark(); }, { passive: true });
+  track.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { go(cur + 1); stop(); }
+    if (e.key === "ArrowLeft") { go(cur - 1); stop(); }
+  });
+  mark();
+  let timer = null;
+  const stop = () => { clearInterval(timer); timer = null; };
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    timer = setInterval(() => go(cur + 1), 4500);
+    track.addEventListener("pointerdown", stop);
+  }
+}
+</script>
+</body>
+</html>
