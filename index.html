@@ -29,9 +29,9 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 a{color:var(--blue)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:0}
-h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0}
+h1,h2,h3,h4{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0}
 h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:16px}
-h3{font-size:17px}
+h3,h4{font-size:17px}
 p{margin:0 0 8px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 section{padding:clamp(32px,4vw,48px) 0}
@@ -98,6 +98,9 @@ nav .menu{display:flex;align-items:center;gap:8px}
 .card .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
 .card .when{color:var(--mute);font-size:13px;white-space:nowrap}
 .card .meta{color:var(--blue);font-weight:600;font-size:13px;margin:4px 0 10px}
+.card .sub + ul{margin-top:10px}
+.subhead{font-size:20px;margin:clamp(28px,3vw,36px) 0 16px}
+.grid.side{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
 .card ul{margin:0 0 12px;padding-left:20px}
 .card li{margin-bottom:3px}
 .card .foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
@@ -183,6 +186,8 @@ footer{padding:16px 0;color:var(--mute);font-size:13px}
   <div class="wrap">
     <h2>Projects</h2>
     <div class="grid" id="project-list"></div>
+    <h3 class="subhead">Side projects</h3>
+    <div class="grid side" id="side-list"></div>
   </div>
 </section>
 
@@ -285,6 +290,20 @@ footer{padding:16px 0;color:var(--mute);font-size:13px}
     }
   ];
 
+  const sideProjects = [
+    {
+      name: "Paskondalla Photobooth",
+      sub: "Photobooth for the Biñan Symphonic Rondalla's December 2026 concert",
+      when: "Dec 2026",
+      stack: ["React", "TypeScript", "Vite", "Tailwind CSS"],
+      points: [
+        "Takes three photos with a countdown inside the Paskondalla frame, and lets people retake any single shot.",
+        "People can download the photostrip or share it to Instagram, Facebook, TikTok, and other apps. Photos never leave the device."
+      ],
+      link: ["sebasty28.github.io", "https://sebasty28.github.io/bsr-paskondalla-photobooth/"]
+    }
+  ];
+
   const certs = [
     ["Scrum Fundamentals Certified (SFC)", "SCRUMstudy | Aug 2026"],
     ["Introduction to Flutter", "Simplilearn | Mar 2026"],
@@ -302,17 +321,20 @@ footer{padding:16px 0;color:var(--mute);font-size:13px}
     `<div><h3>${title}</h3><div class="chips">${items.map(s => `<span>${s}</span>`).join("")}</div></div>`
   ).join("");
 
-  document.getElementById("project-list").innerHTML = projects.map(p => `
+  // h is the title's heading level: h3 for team projects, h4 under the "Side projects" subheading.
+  const card = (p, h) => `
     <article class="card">
-      <div class="top"><h3>${p.name}</h3><span class="when">${p.when}</span></div>
-      <div>${p.sub}</div>
-      <div class="meta">${p.role}</div>
+      <div class="top"><${h}>${p.name}</${h}><span class="when">${p.when}</span></div>
+      <div class="sub">${p.sub}</div>
+      ${p.role ? `<div class="meta">${p.role}</div>` : ""}
       <ul>${p.points.map(x => `<li>${x}</li>`).join("")}</ul>
       <div class="foot">
         <div class="chips">${p.stack.map(s => `<span class="tag">${s}</span>`).join("")}</div>
         ${p.link ? `<a href="${p.link[1]}" target="_blank" rel="noopener">Visit ${p.link[0]}</a>` : ""}
       </div>
-    </article>`).join("");
+    </article>`;
+  document.getElementById("project-list").innerHTML = projects.map(p => card(p, "h3")).join("");
+  document.getElementById("side-list").innerHTML = sideProjects.map(p => card(p, "h4")).join("");
 
   const list = arr => arr.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join("");
   document.getElementById("cert-list").innerHTML = list(certs);
