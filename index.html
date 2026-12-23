@@ -6,6 +6,15 @@
 <title>Sebastian Rafael Belando | IT Student Portfolio</title>
 <meta name="claude:search" content="A personal portfolio website for an IT student looking for an internship. It shows a photo, short intro, skills, four team projects with tech stacks and links, education, certificates, leadership roles, and contact details. Clean white layout with dark green and olive accents, like a resume website.">
 <meta name="description" content="Sebastian Rafael M. Belando, BS Information Technology student at PUP Biñan. AI-Assisted Full-stack web and mobile developer and project manager looking for an IT internship.">
+<script>
+// Set light or dark mode before the page paints: saved choice first, else the device setting.
+(function () {
+  var t;
+  try { t = localStorage.getItem("theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -34,6 +43,17 @@ nav .me{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-si
 nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto}
 nav ul a{display:block;padding:8px 10px;color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:500;white-space:nowrap}
 nav ul a:hover{color:var(--blue)}
+nav .menu{display:flex;align-items:center;gap:8px}
+
+/* light/dark mode button: moon in light mode, sun in dark mode */
+.theme{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);cursor:pointer}
+.theme:hover{color:var(--blue);border-color:var(--blue)}
+.theme svg{width:20px;height:20px}
+.theme .sun,:root[data-theme=dark] .theme .moon{display:none}
+:root[data-theme=dark] .theme .sun{display:block}
+:root:not([data-theme]) .theme{display:none}
+/* very narrow screens: button moves up next to the name so all menu links still fit */
+@media(max-width:359px){nav .menu{display:contents}nav ul{order:1;flex-basis:100%}nav .me{flex:1 1 0}}
 
 /* hero */
 .hero{background:var(--band);color:var(--bandink);padding:clamp(32px,4vw,48px) 0}
@@ -109,12 +129,18 @@ footer{padding:16px 0;color:var(--mute);font-size:13px}
 <nav>
   <div class="wrap">
     <a class="me" href="#top">Sebastian Rafael Belando</a>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#background">Background</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+    <div class="menu">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#background">Background</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="theme" id="theme-btn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+    </div>
   </div>
 </nav>
 
@@ -322,6 +348,27 @@ footer{padding:16px 0;color:var(--mute);font-size:13px}
     timer = setInterval(() => go(cur + 1), 4500);
     track.addEventListener("pointerdown", stop);
   }
+
+  // Light/dark mode button. The head script already set data-theme before the page painted.
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("theme-btn");
+  const savedTheme = () => { try { return localStorage.getItem("theme"); } catch (e) { return null; } };
+  const setTheme = t => {
+    root.setAttribute("data-theme", t);
+    const label = t === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    themeBtn.setAttribute("aria-label", label);
+    themeBtn.title = label;
+  };
+  setTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+  themeBtn.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    setTheme(next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+  // Until the visitor picks a mode, keep following the device setting if it changes.
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => {
+    if (!savedTheme()) setTheme(e.matches ? "dark" : "light");
+  });
 }
 </script>
 </body>
