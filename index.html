@@ -340,7 +340,8 @@ footer{padding:16px 0;color:var(--mute);font-size:13px}
   document.getElementById("cert-list").innerHTML = list(certs);
   document.getElementById("lead-list").innerHTML = list(lead);
 
-  // Slideshow: to add a photo, put it in the slides folder and add a line here.
+  // Slideshow: to add a photo, put the file in the same folder as index.html and add a line here
+  // with its exact file name (capital letters matter on the live site, e.g. "Photo.JPG" is not "photo.jpg").
   const slides = [
     { src: "photo.png", alt: "Photo of Sebastian Rafael Belando", pos: "center" },
     { src: "papel-1.jpg", alt: "Sebastian presenting PAPEL", cap: "Presenting PAPEL at PUP Biñan", pos: "35% center" },
